@@ -1,0 +1,2 @@
+"C:/Users/User/Desktop/Site AI_Architector/android_app/app/src/main/java/com/aiarchitector/app/MainActivity.java"
+"C:/Users/User/Desktop/Site AI_Architector/android_app/build/manual/generated/com/aiarchitector/app/R.java"

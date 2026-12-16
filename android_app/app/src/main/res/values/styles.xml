@@ -1,0 +1,16 @@
+<resources>
+    <style name="Theme.AIArchitector" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/blue</item>
+        <item name="android:colorPrimaryDark">@color/blue_dark</item>
+        <item name="android:colorAccent">@color/teal</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/blue_dark</item>
+        <item name="android:navigationBarColor">@color/background</item>
+    </style>
+
+    <style name="Theme.AIArchitector.NoActionBar" parent="Theme.AIArchitector">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>
