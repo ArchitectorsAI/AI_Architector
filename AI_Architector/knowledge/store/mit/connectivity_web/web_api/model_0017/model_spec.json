@@ -1,0 +1,16 @@
+{
+  "id": "web_api_model_17",
+  "domain": "mit/connectivity_web",
+  "tags": [
+    "web_api",
+    "api",
+    "backend",
+    "tag_17",
+    "connectivity_web"
+  ],
+  "spec": {
+    "component": "Comp_Web_api_17",
+    "action": "ApiAction_17",
+    "endpoint": "/api/v1/web_api/17"
+  }
+}

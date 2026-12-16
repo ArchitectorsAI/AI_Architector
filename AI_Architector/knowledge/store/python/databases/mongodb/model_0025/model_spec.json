@@ -1,0 +1,11 @@
+{
+  "id": "mongodb_model_25",
+  "domain": "python/databases",
+  "tags": [
+    "mongodb",
+    "tag_25",
+    "databases",
+    "func_25"
+  ],
+  "code": "import sys\n\ndef algorithm_25():\n    # Автоматично синтезована модель №25 для mongodb\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 25\n    print(f'Виконання моделі mongodb #25 з параметром: {n}')\n    result = [i * 1 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_25()"
+}

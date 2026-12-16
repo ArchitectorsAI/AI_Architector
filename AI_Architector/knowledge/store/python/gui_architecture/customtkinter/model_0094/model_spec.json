@@ -1,0 +1,11 @@
+{
+  "id": "customtkinter_model_94",
+  "domain": "python/gui_architecture",
+  "tags": [
+    "customtkinter",
+    "tag_94",
+    "gui_architecture",
+    "func_94"
+  ],
+  "code": "import sys\n\ndef algorithm_94():\n    # Автоматично синтезована модель №94 для customtkinter\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 94\n    print(f'Виконання моделі customtkinter #94 з параметром: {n}')\n    result = [i * 5 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_94()"
+}

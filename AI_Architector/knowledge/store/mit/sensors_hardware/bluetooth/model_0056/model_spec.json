@@ -1,0 +1,18 @@
+{
+  "id": "bluetooth_model_56",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "bluetooth",
+    "tag_56",
+    "sensors_hardware",
+    "func_56"
+  ],
+  "spec": {
+    "component": "Comp_Bluetooth_56",
+    "action": "ExecuteAction_56",
+    "params": {
+      "index": 56,
+      "active": true
+    }
+  }
+}

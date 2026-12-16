@@ -1,0 +1,11 @@
+{
+  "id": "postgresql_model_24",
+  "domain": "python/databases",
+  "tags": [
+    "postgresql",
+    "tag_24",
+    "databases",
+    "func_24"
+  ],
+  "code": "import sys\n\ndef algorithm_24():\n    # Автоматично синтезована модель №24 для postgresql\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 24\n    print(f'Виконання моделі postgresql #24 з параметром: {n}')\n    result = [i * 5 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_24()"
+}

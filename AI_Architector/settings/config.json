@@ -1,0 +1,8 @@
+{
+  "app_name": "AI Architector Workspace",
+  "version": "2.0.0",
+  "default_language": "uk",
+  "local_llm_url": "http://localhost:1234/v1",
+  "workspace_dir": "workspace",
+  "timeout": 30
+}

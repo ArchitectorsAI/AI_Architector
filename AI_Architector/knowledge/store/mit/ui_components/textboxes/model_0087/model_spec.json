@@ -1,0 +1,18 @@
+{
+  "id": "textboxes_model_87",
+  "domain": "mit/ui_components",
+  "tags": [
+    "textboxes",
+    "tag_87",
+    "ui_components",
+    "func_87"
+  ],
+  "spec": {
+    "component": "Comp_Textboxes_87",
+    "action": "ExecuteAction_87",
+    "params": {
+      "index": 87,
+      "active": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "tags": [
+        "хеш",
+        "таблиця",
+        "словник",
+        "hash",
+        "частота",
+        "злиття"
+    ],
+    "code": "import sys\nfrom collections import Counter\n\ndef char_frequency(text):\n    return dict(Counter(text))\n\ndef main():\n    text = 'абракадабра'\n    print('Частота символів:', char_frequency(text))\n\nif __name__ == '__main__':\n    main()"
+}

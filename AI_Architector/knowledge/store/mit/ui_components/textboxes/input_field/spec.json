@@ -1,0 +1,10 @@
+{
+    "tags": [
+        "поле вводу",
+        "textbox"
+    ],
+    "spec": {
+        "component": "TextBox",
+        "property": "Hint"
+    }
+}

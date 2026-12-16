@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Architector — генератор Android/Java, Python та Web/JavaScript застосунків. Працюйте у браузері, підключіть OpenAI-сумісний API або Ollama, а також завантажте Windows та APK-версії.">
+  <meta name="theme-color" content="#F4F7FC">
+  <meta property="og:title" content="AI Architector — від ідеї до робочого коду">
+  <meta property="og:description" content="Безпечний генератор Android/Java, Python та Web/JavaScript коду в браузері. OpenAI-сумісний API, Ollama, живий preview та вбудований резервний режим.">
+  <meta property="og:type" content="website">
+  <title>AI Architector — генератор Android, Python і Web застосунків</title>
+  <script>
+    // Apply the saved theme before the first stylesheet paint. This prevents a
+    // light-to-dark flash and keeps automated accessibility audits from
+    // observing temporarily mixed foreground/background colors.
+    (() => {
+      try {
+        let theme = localStorage.getItem("aiArchitectorTheme");
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          themeColor.setAttribute(
+            "content",
+            theme === "dark" ? "#0B0F19" : "#F4F7FC"
+          );
+        }
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до вмісту</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <defs>
+              <linearGradient id="brand-gradient" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="0.52" stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="42" height="42" rx="13" fill="url(#brand-gradient)"/>
+            <path d="M14 33 22.2 14h4.1L34 33h-5l-1.6-4.4h-7L18.8 33H14Zm7.9-8.4h4.6l-2.3-6.4-2.3 6.4Z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>AI Architector</strong>
+          <small>Professional Workspace</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Основна навігація">
+        <a href="#features">Можливості</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#requirements">Вимоги</a>
+        <a href="#downloads">Завантаження</a>
+        <a href="#instructions">Інструкція</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Увімкнути темну тему" aria-pressed="false" title="Змінити тему">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.4 15.2A8.7 8.7 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/>
+          </svg>
+        </button>
+        <a class="button button-primary header-download" href="#downloads">Отримати</a>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Відкрити меню" aria-controls="primary-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-teal" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow"><span aria-hidden="true"></span> AI-powered code workspace</p>
+          <h1 id="hero-title">Від ідеї до робочого <span>коду</span> за хвилини</h1>
+          <p class="hero-lead">AI Architector перетворює вашу ідею на структурований Android/Java, Python або Web/JavaScript-код. Працюйте прямо в браузері — без реєстрації, встановлення IDE та зберігання ключів на сервері.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#workspace">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Відкрити workspace
+            </a>
+            <a class="button button-secondary button-large" href="#downloads">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              Завантажити застосунок
+            </a>
+          </div>
+          <ul class="hero-benefits" aria-label="Переваги">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> Локальна історія проєктів</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> OpenAI-сумісний API</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> Підтримка Ollama</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay" aria-label="Попередній перегляд AI Architector Workspace">
+          <div class="workspace-preview" role="img" aria-label="Інтерфейс AI Architector з редактором Java-коду">
+            <div class="preview-titlebar">
+              <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>AI_Architector / MainActivity.java</span>
+              <span class="preview-live"><i></i> LIVE</span>
+            </div>
+            <div class="preview-body">
+              <aside class="preview-sidebar" aria-hidden="true">
+                <span class="mini-logo">A</span>
+                <span class="preview-nav active"></span>
+                <span class="preview-nav"></span>
+                <span class="preview-nav short"></span>
+                <span class="preview-nav"></span>
+              </aside>
+              <div class="preview-main">
+                <div class="preview-tabs">
+                  <span>Android / Java</span>
+                  <span>Python</span>
+                </div>
+                <div class="preview-editor">
+                  <span class="code-line"><b>1</b><code><em>package</em> com.example.architector;</code></span>
+                  <span class="code-line"><b>2</b><code></code></span>
+                  <span class="code-line"><b>3</b><code><em>import</em> android.app.Activity;</code></span>
+                  <span class="code-line"><b>4</b><code><em>import</em> android.os.Bundle;</code></span>
+                  <span class="code-line"><b>5</b><code></code></span>
+                  <span class="code-line"><b>6</b><code><em>public class</em> MainActivity <em>extends</em> Activity {</code></span>
+                  <span class="code-line"><b>7</b>  <code><em>protected void</em> onCreate(Bundle state) {</code></span>
+                  <span class="code-line"><b>8</b>    <code>setContentView(buildInterface());</code></span>
+                  <span class="code-line active"><b>9</b>    <code>// ваша ідея → робочий застосунок</code></span>
+                </div>
+                <div class="preview-console">
+                  <span class="console-dot"></span>
+                  <code>[SUCCESS] Проєкт готовий до збереження</code>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-top" aria-hidden="true">
+            <span class="float-icon float-icon-teal"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+            <span><strong>Java</strong><small>готово</small></span>
+          </div>
+          <div class="floating-card floating-card-bottom" aria-hidden="true">
+            <span class="float-icon float-icon-violet"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4"/></svg></span>
+            <span><strong>API ready</strong><small>OpenAI compatible</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow"><span aria-hidden="true"></span> Усе в одному місці</p>
+          <h2 id="features-title">Професійний інструмент для швидкої розробки</h2>
+          <p>Веб-версія повторює логіку desktop workspace й додає зручний генератор, який доступний на будь-якому пристрої.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon feature-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span>
+            <h3>Генерація коду</h3>
+            <p>Опишіть завдання природною мовою — отримайте структурований Java, Python або Web-код, готовий до редагування.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon feature-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4"/></svg></span>
+            <h3>Будь-який AI endpoint</h3>
+            <p>Підключайте OpenAI-сумісний сервіс за власним URL або локальну Ollama через зрозумілі налаштування.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-2">
+            <span class="feature-icon feature-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+            <h3>Код безпосередньо в браузері</h3>
+            <p>Копіюйте або завантажуйте результат одним натисканням. Нічого не встановлюйте та не завантажуйте на сервер.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon feature-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2"/></svg></span>
+            <h3>Історія проєктів</h3>
+            <p>Попередні генерації зберігаються у вашому браузері. Завантажуйте код або видаляйте непотрібні записи.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon feature-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4"/></svg></span>
+            <h3>Приватний API-ключ</h3>
+            <p>Ключ зберігається лише в sessionStorage поточного вкладка й зникає після завершення сесії.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-2">
+            <span class="feature-icon feature-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>Світла й темна теми</h3>
+            <p>Комфортний інтерфейс для роботи вдень і вночі, який автоматично запам'ятовує ваш вибір.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon feature-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 3 3-3 3"/></svg></span>
+            <h3>Quick Presets</h3>
+            <p>П’ять готових сценаріїв запускають повний цикл генерації одним дотиком — без написання промпта.</p>
+          </article>
+          <article class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon feature-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+            <h3>Live Preview</h3>
+            <p>Згенерований HTML/CSS/JS запускається в ізольованому iframe, тож результат видно до копіювання чи експорту.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workspace-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="container container-wide">
+        <div class="section-heading split-heading reveal">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> Browser workspace</p>
+            <h2 id="workspace-title">Створіть код прямо зараз</h2>
+          </div>
+          <div class="workspace-heading-actions">
+            <span class="status-pill" id="workspace-engine-status"><i></i><span>Вбудований режим</span></span>
+            <button class="button button-ghost" id="api-settings-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.58 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06a1.7 1.7 0 0 0 1.88.34H9A1.7 1.7 0 0 0 10 3.08V3h4v.08a1.7 1.7 0 0 0 1.05 1.52 1.7 1.7 0 0 0 1.88-.34l.06-.06L19.82 7l-.06.06a1.7 1.7 0 0 0-.34 1.88V9A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+              Налаштування API
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace-shell reveal">
+          <div class="workspace-topbar">
+            <div class="workspace-brand-mini"><span aria-hidden="true">A</span><strong>AI Architector</strong><small>Browser Workspace</small></div>
+            <div class="workspace-top-actions">
+              <span class="engine-badge" id="engine-badge"><i></i> Template fallback</span>
+              <button class="icon-button small" id="workspace-theme-toggle" type="button" aria-label="Змінити тему" title="Змінити тему">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.7 8.7 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="workspace-grid">
+            <aside class="input-panel" aria-labelledby="input-panel-title">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">Новий проєкт</p>
+                  <h3 id="input-panel-title">Опишіть вашу ідею</h3>
+                </div>
+                <span class="secure-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2M4 9h12v9H4z"/></svg> у браузері</span>
+              </div>
+
+              <div class="mode-switch" role="group" aria-label="Режим генерації">
+                <button class="mode-button active" id="mode-android" type="button" data-mode="android" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM10 5h4M11 19h2"/></svg>
+                  Android / Java
+                </button>
+                <button class="mode-button" id="mode-python" type="button" data-mode="python" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H9a3 3 0 0 0-3 3v1M15 21H9a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3v-1"/><path d="M10 6h4M10 18h4"/></svg>
+                  Python
+                </button>
+                <button class="mode-button" id="mode-web" type="button" data-mode="web" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                  Web / JS
+                </button>
+              </div>
+
+              <section class="quick-presets" aria-labelledby="quick-presets-title">
+                <div class="quick-presets-heading">
+                  <div>
+                    <span class="quick-presets-kicker">Quick Presets</span>
+                    <h4 id="quick-presets-title">Готовий сценарій — заповніть поля та запустіть</h4>
+                  </div>
+                  <span class="quick-presets-badge">5 демо</span>
+                </div>
+                <div class="quick-presets-grid" id="quick-presets-grid">
+                  <button class="preset-card" type="button" data-preset="landing">
+                    <span class="preset-icon preset-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M8 13h5M8 16h8"/></svg></span>
+                    <span><strong>Лендінг стартапу</strong><small>SaaS · HTML/CSS/JS</small></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                  <button class="preset-card" type="button" data-preset="calculator">
+                    <span class="preset-icon preset-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+                    <span><strong>Калькулятор %</strong><small>Python · CLI</small></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                  <button class="preset-card" type="button" data-preset="game">
+                    <span class="preset-icon preset-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></span>
+                    <span><strong>Мінігра 2048</strong><small>JavaScript · Live Preview</small></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                  <button class="preset-card" type="button" data-preset="telegram">
+                    <span class="preset-icon preset-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 4-3 16-5-5-4 3 1-5 8-7-10 6-4-1 17-7Z"/></svg></span>
+                    <span><strong>Telegram-бот</strong><small>Python · Bot API</small></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                  <button class="preset-card" type="button" data-preset="android">
+                    <span class="preset-icon preset-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4M11 19h2"/></svg></span>
+                    <span><strong>Android Finance</strong><small>Java · Mobile UI</small></span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                </div>
+                <p class="quick-presets-hint" id="quick-presets-hint">1 клік → підставити шаблон у поле завдання</p>
+              </section>
+
+              <div class="field-group">
+                <label for="prompt-input">Ваше завдання</label>
+                <textarea id="prompt-input" rows="7" maxlength="4000" placeholder="Наприклад: створи додаток для розрахунку відсотків…" aria-describedby="prompt-hint"></textarea>
+                <div class="field-meta" id="prompt-hint"><span>Описуйте функції, поля та результат</span><span id="prompt-counter">0 / 4000</span></div>
+              </div>
+
+              <div class="field-group" id="app-name-field">
+                <label for="app-name-input">Назва Android-застосунку</label>
+                <input id="app-name-input" type="text" maxlength="60" autocomplete="off" placeholder="Наприклад: Калькулятор відсотків">
+                <small>Необов'язково — AI Architector запропонує назву.</small>
+              </div>
+
+              <button class="button button-primary generate-button" id="generate-button" type="button">
+                <span class="button-spinner" id="generate-spinner" aria-hidden="true"></span>
+                <svg id="generate-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+                <span id="generate-button-text">Згенерувати код</span>
+              </button>
+
+              <div class="generation-progress" id="generation-progress" hidden>
+                <div class="progress-label-row"><span id="generation-progress-label">Аналізую завдання…</span><strong id="generation-progress-percent">0%</strong></div>
+                <div class="progress-track" role="progressbar" id="generation-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогрес генерації"><span id="generation-progress-fill"></span></div>
+              </div>
+            </aside>
+
+            <section class="output-panel" aria-labelledby="output-panel-title">
+              <div class="output-header">
+                <div>
+                  <p class="panel-kicker">Результат</p>
+                  <h3 id="output-panel-title">Згенерований код</h3>
+                </div>
+                <div class="output-actions">
+                  <button class="button button-small button-secondary" id="preview-code-button" type="button" disabled aria-haspopup="dialog" aria-controls="preview-dialog">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    Live Preview
+                  </button>
+                  <button class="button button-small button-secondary" id="copy-code-button" type="button" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                    <span id="copy-code-label">Копіювати</span>
+                  </button>
+                  <button class="button button-small button-secondary" id="download-code-button" type="button" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+                    Завантажити
+                  </button>
+                </div>
+              </div>
+              <div class="file-tab">
+                <span class="file-identity"><span id="output-file-name">MainActivity.java</span><span id="output-language">Java</span></span>
+                <span class="file-stats" aria-label="Статистика згенерованого файлу"><span id="code-line-count">0 рядків</span><span aria-hidden="true">·</span><span id="code-character-count">0 символів</span></span>
+              </div>
+              <div class="code-viewer" id="code-viewer-empty">
+                <div class="empty-code" id="code-empty-state">
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span>
+                  <strong>Код з’явиться тут</strong>
+                  <p>Заповніть завдання та натисніть «Згенерувати код».</p>
+                </div>
+                <pre id="code-viewer" hidden aria-label="Згенерований код"><code id="code-output"></code></pre>
+              </div>
+
+              <div class="console-panel">
+                <div class="console-header">
+                  <span><i aria-hidden="true"></i> Системна консоль</span>
+                  <button class="console-clear" id="clear-console-button" type="button">Очистити</button>
+                </div>
+                <pre id="console-log" role="log" aria-live="polite" aria-label="Журнал роботи workspace"></pre>
+              </div>
+            </section>
+          </div>
+
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="history-header">
+              <div>
+                <p class="panel-kicker">Збережено локально</p>
+                <h3 id="history-title">Останні сесії <span class="history-count" id="history-count">0</span></h3>
+              </div>
+              <button class="text-button" id="clear-history-button" type="button" disabled>Очистити всі</button>
+            </div>
+            <div class="history-list" id="history-list">
+              <p class="history-empty" id="history-empty">Тут поки немає результатів. Останні 10 запитів автоматично з’являться тут після генерації.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section requirements-section" id="requirements" aria-labelledby="requirements-title">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow"><span aria-hidden="true"></span> Системні вимоги</p>
+          <h2 id="requirements-title">Запускається на вашому обладнанні</h2>
+          <p>Жодного обов’язкового хмарного акаунта. Базовий режим працює без ключів, а підключення AI endpoint залишається опціональним.</p>
+        </div>
+        <div class="requirements-grid">
+          <article class="requirement-card reveal">
+            <span class="requirement-icon requirement-icon-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v14H3zM8 21h8M12 18v3"/><path d="M7 8h4M7 12h7"/></svg></span>
+            <div>
+              <span class="requirement-label">Browser</span>
+              <h3>Chrome, Edge або Firefox</h3>
+              <p>Актуальна версія браузера, JavaScript увімкнено, 300 МБ вільного місця. Для API endpoint потрібен інтернет; Ollama та template fallback працюють локально.</p>
+            </div>
+          </article>
+          <article class="requirement-card reveal reveal-delay-1">
+            <span class="requirement-icon requirement-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h4v4H7z"/></svg></span>
+            <div>
+              <span class="requirement-label">Windows desktop</span>
+              <h3>Windows 10/11 · x64</h3>
+              <p>4 ГБ RAM, 300 МБ для програми та локальних проєктів. Python не потрібен. Повний Ollama-модель не входить у ZIP і завантажується лише за вашим запитом.</p>
+            </div>
+          </article>
+          <article class="requirement-card reveal reveal-delay-2">
+            <span class="requirement-icon requirement-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4M11 19h2M8 9h8M8 13h5"/></svg></span>
+            <div>
+              <span class="requirement-label">Android</span>
+              <h3>Android 5.0+ · API 21</h3>
+              <p>150 МБ вільного місця, дозволено встановлення APK. WebView працює офлайн; API-ключ залишається лише в пам’яті поточної сесії застосунку.</p>
+            </div>
+          </article>
+        </div>
+        <div class="requirements-note reveal" role="note">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 2.9 7.1 7 8 4.1-.9 7-3.6 7-8V5l-7-3Z"/><path d="m7 10 2 2 4-4"/></svg>
+          <p><strong>Приватність за замовчуванням.</strong> API-ключ не потрапляє у сховище, журнали чи публічні артефакти. Перевірте завантажений файл за <a href="downloads/SHA256SUMS.txt">SHA-256</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section downloads-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="container">
+        <div class="downloads-card reveal">
+          <div class="downloads-copy">
+            <p class="eyebrow eyebrow-light"><span aria-hidden="true"></span> Готово до роботи</p>
+            <h2 id="downloads-title">Візьміть AI Architector із собою</h2>
+            <p>Оберіть повнофункціональний desktop workspace для Windows або Android-версію, щоб працювати поза браузером.</p>
+            <div class="download-notes">
+              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> Windows 10/11</span>
+              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> Android 5.0+</span>
+              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg> Без реєстрації</span>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="download-button" href="downloads/AI_Architector_Windows.zip" download="AI_Architector_Windows.zip">
+              <span class="download-icon download-icon-windows" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4v7H3V5.5Zm9-1.7L21 2v9h-9V3.8ZM3 13h7.5v7L3 18.5V13Zm9 0h9v9l-9-1.8V13Z"/></svg></span>
+              <span><strong>AI Architector для Windows</strong><small>ZIP-архів програми</small></span>
+              <svg class="download-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+            </a>
+            <a class="download-button" href="downloads/AI_Architector.apk" download="AI_Architector.apk">
+              <span class="download-icon download-icon-android" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM10 5h4M11 19h2"/></svg></span>
+              <span><strong>AI Architector для Android</strong><small>Готовий APK-файл</small></span>
+              <svg class="download-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+            </a>
+            <p class="download-security"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 2.9 7.1 7 8 4.1-.9 7-3.6 7-8V5l-7-3Z"/><path d="m7 10 2 2 4-4"/></svg> Файли завантажуються безпосередньо з цього сайту. <a href="downloads/SHA256SUMS.txt">Перевірити SHA-256</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section instructions-section" id="instructions" aria-labelledby="instructions-title">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow"><span aria-hidden="true"></span> Простий старт</p>
+          <h2 id="instructions-title">Три кроки до першого проєкту</h2>
+          <p>Оберіть формат, сформулюйте завдання й завантажте готовий код.</p>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <span class="step-number">01</span>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v14H4V3h4Zm8 0v5h5M8 12h8M8 16h6"/></svg></span>
+            <h3>Оберіть технологію</h3>
+            <p>Перемикайтеся між Android/Java і Python. Для Android додайте бажану назву застосунку.</p>
+          </li>
+          <li class="step-card reveal reveal-delay-1">
+            <span class="step-number">02</span>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4"/></svg></span>
+            <h3>Підключіть AI</h3>
+            <p>Укажіть endpoint і модель. Також доступна локальна Ollama або вбудований шаблон без налаштувань.</p>
+          </li>
+          <li class="step-card reveal reveal-delay-2">
+            <span class="step-number">03</span>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg></span>
+            <h3>Заберіть код</h3>
+            <p>Перегляньте результат, скопіюйте його або завантажте файл. Проєкт залишиться в локальній історії.</p>
+          </li>
+        </ol>
+
+        <div class="install-guides reveal">
+          <article class="install-card">
+            <div class="install-card-heading">
+              <span class="install-icon install-icon-android" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4M11 19h2M8 9h8M8 13h5"/></svg></span>
+              <div><span>Android · APK</span><h3>Встановлення на телефон</h3></div>
+            </div>
+            <ol class="install-steps">
+              <li><span>1</span><p>Завантажте <a href="downloads/AI_Architector.apk" download="AI_Architector.apk">AI_Architector.apk</a> і відкрийте файл у телефоні.</p></li>
+              <li><span>2</span><p>Якщо Android заблокує встановлення, відкрийте <strong>Налаштування → Застосунки → Спеціальний доступ → Встановлення невідомих застосунків</strong>.</p></li>
+              <li><span>3</span><p>Виберіть саме браузер або «Файли», з якого відкривається APK, і надайте тимчасовий дозвіл <strong>«Встановлення з невідомих джерел»</strong>.</p></li>
+              <li><span>4</span><p>Підтвердьте встановлення, запустіть застосунок і після перевірки вимкніть дозвіл для невідомих джерел.</p></li>
+            </ol>
+            <div class="install-warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 2.9 7.1 7 8 4.1-.9 7-3.6 7-8V5l-7-3Z"/><path d="M10 7v4M10 14h.01"/></svg><p>Дозвіл надайте лише джерелу, з якого довіряєте завантаження. APK не надходить із Google Play; перевірте <a href="downloads/SHA256SUMS.txt">контрольну суму</a> перед встановленням.</p></div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-heading">
+              <span class="install-icon install-icon-windows" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4v7H3V5.5Zm9-1.7L21 2v9h-9V3.8ZM3 13h7.5v7L3 18.5V13Zm9 0h9v9l-9-1.8V13Z"/></svg></span>
+              <div><span>Windows · ZIP</span><h3>Швидкий запуск</h3></div>
+            </div>
+            <ol class="install-steps">
+              <li><span>1</span><p>Завантажте <a href="downloads/AI_Architector_Windows.zip" download="AI_Architector_Windows.zip">AI_Architector_Windows.zip</a> та розпакуйте його в локальну папку.</p></li>
+              <li><span>2</span><p>Перевірте SHA-256 і запустіть <code>AI_Architector.exe</code> — Python чи встановлення IDE не потрібні.</p></li>
+              <li><span>3</span><p>Налаштування, проєкти, кеш і журнали зберігаються у <code>%LOCALAPPDATA%\AI Architector</code>.</p></li>
+              <li><span>4</span><p>За потреби підключіть OpenAI-сумісний endpoint або локальну Ollama через налаштування workspace.</p></li>
+            </ol>
+            <div class="install-warning install-warning-safe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg><p>Portable-дистрибуція не змінює системні налаштування та не вимагає прав адміністратора.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <div class="section-heading faq-heading reveal">
+          <p class="eyebrow"><span aria-hidden="true"></span> Поширені запитання</p>
+          <h2 id="faq-title">Відповіді на важливі питання</h2>
+          <p>Не знайшли відповідь? Налаштування workspace максимально прості та прозорі.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Чи зберігається мій API-ключ на сервері?<span aria-hidden="true"></span></summary>
+            <p>Ні. Якщо ключ указано, він зберігається лише в sessionStorage поточного вкладка браузера й не записується в localStorage. Після закриття вкладка або перезапуску браузера сесія завершується.</p>
+          </details>
+          <details>
+            <summary>Як працює режим без налаштованого API?<span aria-hidden="true"></span></summary>
+            <p>AI Architector використовує вбудований детермінований генератор шаблонів. Він створює повний базовий Android/Java або Python-файл за вашим описом — без мережевих запитів і без сторонніх залежностей.</p>
+          </details>
+          <details>
+            <summary>Який формат API підтримується?<span aria-hidden="true"></span></summary>
+            <p>Будь-який OpenAI-сумісний endpoint <code>POST /chat/completions</code>. У налаштуваннях можна вказати базову адресу з <code>/v1</code> або повний URL endpoint, назву моделі та необов'язковий API-ключ.</p>
+          </details>
+          <details>
+            <summary>Чи можна використовувати Ollama?<span aria-hidden="true"></span></summary>
+            <p>Так. У діалозі налаштувань натисніть «Ollama localhost»: endpoint буде встановлено на <code>http://localhost:11434/v1</code>. Перед генерацією запустіть Ollama локально та встановіть потрібну модель.</p>
+          </details>
+          <details>
+            <summary>Де зберігається історія проєктів?<span aria-hidden="true"></span></summary>
+            <p>Останні 10 генерацій зберігаються тільки у вашому браузері в localStorage. Натисніть «Відновити», щоб повернути промпт і код попереднього результату, або очистіть історію одним дотиком. Дані не надсилаються на сторонні сервери без вашого запиту до AI endpoint.</p>
+          </details>
+          <details>
+            <summary>Як працює Live Preview?<span aria-hidden="true"></span></summary>
+            <p>У режимі Web / JS AI Architector створює самодостатній HTML-файл зі вбудованими CSS і JavaScript. Кнопка Live Preview запускає його в ізольованому iframe, де можна перевірити інтерфейс і логіку до експорту.</p>
+          </details>
+          <details>
+            <summary>Чи можна запустити згенерований Python-код?<span aria-hidden="true"></span></summary>
+            <p>Так. Перевірте залежності та запустіть файл командою <code>python your_file.py</code>. Android-файл можна відкрити в Android Studio або використати як основу для Gradle-проєкту.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <defs>
+                <linearGradient id="footer-brand-gradient" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2563EB"/>
+                  <stop offset="0.52" stop-color="#7C3AED"/>
+                  <stop offset="1" stop-color="#0D9488"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="42" height="42" rx="13" fill="url(#footer-brand-gradient)"/>
+              <path d="M14 33 22.2 14h4.1L34 33h-5l-1.6-4.4h-7L18.8 33H14Zm7.9-8.4h4.6l-2.3-6.4-2.3 6.4Z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>AI Architector</strong><small>Professional Workspace</small></span>
+        </a>
+        <p>Створюйте Android, Python і Web-застосунки швидко, прозоро та з контролем над даними.</p>
+      </div>
+      <nav class="footer-links" aria-label="Навігація у підвалі">
+        <div><h2>Продукт</h2><a href="#features">Можливості</a><a href="#workspace">Browser Workspace</a><a href="#downloads">Завантаження</a></div>
+        <div><h2>Довідка</h2><a href="#requirements">Системні вимоги</a><a href="#instructions">Інструкція</a><a href="#faq">FAQ</a><a href="#workspace">Налаштування API</a></div>
+        <div><h2>Застосунки</h2><a href="downloads/AI_Architector_Windows.zip" download="AI_Architector_Windows.zip">Windows ZIP</a><a href="downloads/AI_Architector.apk" download="AI_Architector.apk">Android APK</a></div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> AI Architector. Усі права захищено.</p>
+      <p>Зроблено для творчих розробників 🇺🇦</p>
+    </div>
+  </footer>
+
+  <dialog class="api-dialog" id="api-dialog" aria-labelledby="api-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="panel-kicker">Підключення</p>
+        <h2 id="api-dialog-title">Налаштування AI endpoint</h2>
+      </div>
+      <button class="icon-button" id="api-close-button" type="button" aria-label="Закрити налаштування">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4"/></svg>
+        <span><strong>Гнучке підключення</strong><small>Підійде OpenAI, Azure-сумісний проксі, LM Studio, vLLM або інша локальна модель.</small></span>
+      </div>
+
+      <div class="field-group">
+        <label for="api-provider">Провайдер</label>
+        <select id="api-provider">
+          <option value="custom">OpenAI-сумісний API</option>
+          <option value="ollama">Ollama (localhost)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="api-base-url">Base URL</label>
+        <input id="api-base-url" type="url" inputmode="url" autocomplete="url" placeholder="https://api.example.com/v1">
+        <small>Можна вказати базу (<code>/v1</code>) або повний <code>/chat/completions</code> endpoint.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="api-model">Модель</label>
+        <input id="api-model" type="text" autocomplete="off" placeholder="gpt-4o-mini">
+        <small>Назва моделі, доступна вашому endpoint.</small>
+      </div>
+
+      <div class="field-group">
+        <div class="label-with-action">
+          <label for="api-key">API-ключ <span>(необов'язково)</span></label>
+          <button class="text-button" id="toggle-api-key-button" type="button" aria-pressed="false">Показати</button>
+        </div>
+        <div class="secret-input-wrap">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <button class="icon-button small" id="clear-api-key-button" type="button" aria-label="Очистити API-ключ" title="Очистити ключ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/><circle cx="12" cy="12" r="9"/></svg>
+          </button>
+        </div>
+        <small>Ключ зберігається лише в sessionStorage і не включається до localStorage.</small>
+      </div>
+
+      <button class="ollama-preset" id="use-ollama-button" type="button">
+        <span class="ollama-mark" aria-hidden="true">◉</span>
+        <span><strong>Використати Ollama localhost</strong><small>http://localhost:11434/v1 · модель phi3:latest</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <p class="dialog-status" id="api-dialog-status" role="status">Без налаштувань workspace використовуватиме вбудований шаблон.</p>
+    </div>
+    <div class="dialog-footer">
+      <button class="button button-ghost" id="api-clear-button" type="button">Використовувати шаблон</button>
+      <div>
+        <button class="button button-secondary" id="api-test-button" type="button">Перевірити</button>
+        <button class="button button-primary" id="api-save-button" type="button">Зберегти</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-header">
+      <div>
+        <p class="panel-kicker">Live Preview</p>
+        <h2 id="preview-dialog-title">Результат працює прямо тут</h2>
+      </div>
+      <div class="preview-dialog-actions">
+        <button class="icon-button" id="refresh-preview-button" type="button" aria-label="Перезапустити попередній перегляд" title="Перезапустити">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+        </button>
+        <button class="icon-button" id="close-preview-button" type="button" aria-label="Закрити попередній перегляд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <div class="preview-stage-bar"><span><i aria-hidden="true"></i> Sandbox preview</span><span id="preview-status">Готовий до запуску</span></div>
+      <iframe id="live-preview-frame" title="Живий перегляд згенерованого Web-коду" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="preview-dialog-footer">
+      <p><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 2.9 7.1 7 8 4.1-.9 7-3.6 7-8V5l-7-3Z"/><path d="m7 10 2 2 4-4"/></svg> Preview ізольований iframe-пісочницею: код не має доступу до localStorage, API-ключів або сторінніх сторінок.</p>
+      <button class="button button-primary button-small" id="preview-copy-button" type="button">Скопіювати код</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

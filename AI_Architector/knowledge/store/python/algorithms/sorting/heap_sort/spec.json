@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "купа",
+        "heap",
+        "sort"
+    ],
+    "code": "import heapq\ndef heap_sort(arr):\n    return [heapq.heappop(arr) for _ in range(len(arr))]"
+}

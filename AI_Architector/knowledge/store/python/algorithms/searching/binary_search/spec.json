@@ -1,0 +1,9 @@
+{
+    "tags": [
+        "бінарний",
+        "пошук",
+        "binary",
+        "search"
+    ],
+    "code": "def binary_search(arr, target):\n    l, r = 0, len(arr)-1\n    while l <= r:\n        m = (l+r)//2\n        if arr[m] == target: return m\n        elif arr[m] < target: l = m + 1\n        else: r = m - 1\n    return -1"
+}

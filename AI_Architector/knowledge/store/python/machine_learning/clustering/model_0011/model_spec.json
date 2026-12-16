@@ -1,0 +1,11 @@
+{
+  "id": "clustering_model_11",
+  "domain": "python/machine_learning",
+  "tags": [
+    "clustering",
+    "tag_11",
+    "machine_learning",
+    "func_11"
+  ],
+  "code": "import sys\n\ndef algorithm_11():\n    # Автоматично синтезована модель №11 для clustering\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 11\n    print(f'Виконання моделі clustering #11 з параметром: {n}')\n    result = [i * 2 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_11()"
+}

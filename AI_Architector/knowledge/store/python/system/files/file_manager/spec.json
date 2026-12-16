@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "файли",
+        "папки",
+        "читання"
+    ],
+    "code": "from pathlib import Path\ndef list_dir(p):\n    return list(Path(p).glob('*'))"
+}

@@ -1,0 +1,11 @@
+{
+    "tags": [
+        "граф",
+        "bfs",
+        "dfs",
+        "вершини",
+        "орієнтований",
+        "обхід"
+    ],
+    "code": "import sys\nfrom collections import deque\n\ndef bfs_graph(graph, start):\n    visited = set()\n    queue = deque([start])\n    visited.add(start)\n    result = []\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n        for neighbor in graph.get(node, []):\n            if neighbor not in visited:\n                visited.add(neighbor)\n                queue.append(neighbor)\n    return result\n\ndef main():\n    g = {1: [2, 3], 2: [4, 5], 3: [], 4: [], 5: []}\n    print('BFS обхід:', bfs_graph(g, 1))\n\nif __name__ == '__main__':\n    main()"
+}

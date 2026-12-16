@@ -1,0 +1,10 @@
+{
+    "tags": [
+        "gps",
+        "локація",
+        "карта"
+    ],
+    "spec": {
+        "component": "LocationSensor"
+    }
+}

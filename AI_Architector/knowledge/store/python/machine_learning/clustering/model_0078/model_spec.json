@@ -1,0 +1,11 @@
+{
+  "id": "clustering_model_78",
+  "domain": "python/machine_learning",
+  "tags": [
+    "clustering",
+    "tag_78",
+    "machine_learning",
+    "func_78"
+  ],
+  "code": "import sys\n\ndef algorithm_78():\n    # Автоматично синтезована модель №78 для clustering\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 78\n    print(f'Виконання моделі clustering #78 з параметром: {n}')\n    result = [i * 4 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_78()"
+}

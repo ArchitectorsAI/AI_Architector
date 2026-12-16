@@ -1,0 +1,18 @@
+{
+  "id": "media_model_24",
+  "domain": "mit/ui_components",
+  "tags": [
+    "media",
+    "tag_24",
+    "ui_components",
+    "func_24"
+  ],
+  "spec": {
+    "component": "Comp_Media_24",
+    "action": "ExecuteAction_24",
+    "params": {
+      "index": 24,
+      "active": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "граф",
+        "bfs",
+        "обхід"
+    ],
+    "code": "from collections import deque\ndef bfs(g, s):\n    v, q = {s}, deque([s])\n    while q:\n        n = q.popleft()\n        for m in g.get(n,[]):\n            if m not in v: v.add(m); q.append(m)\n    return v"
+}

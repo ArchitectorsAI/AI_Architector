@@ -1,0 +1,11 @@
+{
+    "tags": [
+        "сортування",
+        "sort",
+        "швидке",
+        "злиттям",
+        "bubble",
+        "quick"
+    ],
+    "code": "import sys\n\ndef quick_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quick_sort(left) + middle + quick_sort(right)\n\ndef main():\n    data = [3, 6, 8, 10, 1, 2, 1]\n    print('Відсортовано:', quick_sort(data))\n\nif __name__ == '__main__':\n    main()"
+}

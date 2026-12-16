@@ -1,0 +1,16 @@
+{
+  "id": "json_parser_model_99",
+  "domain": "mit/connectivity_web",
+  "tags": [
+    "json_parser",
+    "api",
+    "backend",
+    "tag_99",
+    "connectivity_web"
+  ],
+  "spec": {
+    "component": "Comp_Json_parser_99",
+    "action": "ApiAction_99",
+    "endpoint": "/api/v1/json_parser/99"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "searching_model_25",
+  "domain": "python/algorithms",
+  "tags": [
+    "searching",
+    "api",
+    "backend",
+    "tag_25",
+    "algorithms"
+  ],
+  "code": "import sys\nimport json\n\ndef api_integration_module_25():\n    # Модуль інтеграції та бекенду №25 для searching\n    raw_input = sys.stdin.read().strip()\n    payload = {\"status\": \"success\", \"module\": \"searching\", \"id\": 25, \"data\": raw_input}\n\n    print(f\"=== [API / Backend Engine] Виконання завдання searching #25 ===\")\n    print(json.dumps(payload, ensure_ascii=False, indent=2))\n    return payload\n\nif __name__ == '__main__':\n    api_integration_module_25()\n"
+}

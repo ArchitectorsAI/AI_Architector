@@ -1,0 +1,18 @@
+{
+  "id": "layouts_model_13",
+  "domain": "mit/ui_components",
+  "tags": [
+    "layouts",
+    "tag_13",
+    "ui_components",
+    "func_13"
+  ],
+  "spec": {
+    "component": "Comp_Layouts_13",
+    "action": "ExecuteAction_13",
+    "params": {
+      "index": 13,
+      "active": true
+    }
+  }
+}

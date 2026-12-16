@@ -1,0 +1,12 @@
+{
+    "tags": [
+        "прості",
+        "числа",
+        "ератосфен",
+        "нсд",
+        "нск",
+        "теорія",
+        "prime"
+    ],
+    "code": "import sys\n\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return abs(a * b) // gcd(a, b)\n\ndef main():\n    print('НСД(48, 18):', gcd(48, 18))\n    print('НСК(48, 18):', lcm(48, 18))\n\nif __name__ == '__main__':\n    main()"
+}

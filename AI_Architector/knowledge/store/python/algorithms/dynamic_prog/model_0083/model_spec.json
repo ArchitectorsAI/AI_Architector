@@ -1,0 +1,12 @@
+{
+  "id": "dynamic_prog_model_83",
+  "domain": "python/algorithms",
+  "tags": [
+    "dynamic_prog",
+    "api",
+    "backend",
+    "tag_83",
+    "algorithms"
+  ],
+  "code": "import sys\nimport json\n\ndef api_integration_module_83():\n    # Модуль інтеграції та бекенду №83 для dynamic_prog\n    raw_input = sys.stdin.read().strip()\n    payload = {\"status\": \"success\", \"module\": \"dynamic_prog\", \"id\": 83, \"data\": raw_input}\n\n    print(f\"=== [API / Backend Engine] Виконання завдання dynamic_prog #83 ===\")\n    print(json.dumps(payload, ensure_ascii=False, indent=2))\n    return payload\n\nif __name__ == '__main__':\n    api_integration_module_83()\n"
+}

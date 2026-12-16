@@ -1,0 +1,41 @@
+{
+  "description": "MIT App Inventor component structure and layout specifications",
+  "components": {
+    "Form": {
+      "type": "Form",
+      "properties": {
+        "AppName": "AIApp",
+        "Title": "Screen1",
+        "Theme": "Theme.DeviceDefault",
+        "BackgroundColor": "#FFFFFF"
+      },
+      "description": "Головний контейнер мобільного екрана."
+    },
+    "Button": {
+      "type": "Button",
+      "properties": {
+        "Text": "Виконати дію",
+        "BackgroundColor": "#7C3AED",
+        "TextColor": "#FFFFFF"
+      },
+      "description": "Інтерактивна кнопка для запуску подій."
+    },
+    "Label": {
+      "type": "Label",
+      "properties": {
+        "Text": "Результат обчислення",
+        "FontSize": "16",
+        "TextColor": "#2563EB"
+      },
+      "description": "Текстовий елемент для виведення даних."
+    },
+    "TextInput": {
+      "type": "TextInput",
+      "properties": {
+        "HintText": "Введіть вхідні дані...",
+        "FontSize": "14"
+      },
+      "description": "Поле для введення користувацької інформації."
+    }
+  }
+}
