@@ -1,8 +1,0 @@
-{
-    "tags": [
-        "прості",
-        "числа",
-        "ератосфен"
-    ],
-    "code": "def primes(n):\n    p, sieve = [], [True]*(n+1)\n    for i in range(2, n+1):\n        if sieve[i]:\n            p.append(i)\n            for j in range(i*i, n+1, i): sieve[j] = False\n    return p"
-}

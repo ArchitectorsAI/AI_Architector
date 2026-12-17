@@ -1,8 +1,0 @@
-{
-    "tags": [
-        "комбінаторика",
-        "факторіал",
-        "перестановки"
-    ],
-    "code": "import itertools\ndef perm(lst):\n    return list(itertools.permutations(lst))"
-}

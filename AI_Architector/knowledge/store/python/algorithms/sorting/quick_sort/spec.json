@@ -1,9 +1,0 @@
-{
-    "tags": [
-        "сортування",
-        "quick",
-        "sort",
-        "масив"
-    ],
-    "code": "import sys\ndef quick_sort(arr):\n    if len(arr) <= 1: return arr\n    pivot = arr[len(arr)//2]\n    return quick_sort([x for x in arr if x < pivot]) + [x for x in arr if x == pivot] + quick_sort([x for x in arr if x > pivot])\nif __name__ == '__main__': print(quick_sort([3,6,8,10,1,2,1]))"
-}

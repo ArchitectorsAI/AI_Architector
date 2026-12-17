@@ -1,8 +1,0 @@
-{
-    "tags": [
-        "граф",
-        "dfs",
-        "глибина"
-    ],
-    "code": "def dfs(g, s, v=None):\n    if v is None: v = set()\n    v.add(s)\n    for n in g.get(s, []):\n        if n not in v: dfs(g, n, v)\n    return v"
-}

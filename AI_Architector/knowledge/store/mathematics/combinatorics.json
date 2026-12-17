@@ -1,9 +1,0 @@
-{
-    "tags": [
-        "комбінаторика",
-        "факторіал",
-        "перестановки",
-        "сполучення"
-    ],
-    "code": "import sys\nimport math\n\ndef combinations(n, k):\n    return math.comb(n, k)\n\ndef permutations(n, k):\n    return math.perm(n, k)\n\ndef main():\n    print('C(5, 2):', combinations(5, 2))\n    print('P(5, 2):', permutations(5, 2))\n\nif __name__ == '__main__':\n    main()"
-}
