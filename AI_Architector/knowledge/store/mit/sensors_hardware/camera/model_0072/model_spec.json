@@ -1,0 +1,18 @@
+{
+  "id": "camera_model_72",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "camera",
+    "tag_72",
+    "sensors_hardware",
+    "func_72"
+  ],
+  "spec": {
+    "component": "Comp_Camera_72",
+    "action": "ExecuteAction_72",
+    "params": {
+      "index": 72,
+      "active": true
+    }
+  }
+}

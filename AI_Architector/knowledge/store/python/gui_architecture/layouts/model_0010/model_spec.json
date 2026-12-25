@@ -1,0 +1,11 @@
+{
+  "id": "layouts_model_10",
+  "domain": "python/gui_architecture",
+  "tags": [
+    "layouts",
+    "tag_10",
+    "gui_architecture",
+    "func_10"
+  ],
+  "code": "import sys\n\ndef algorithm_10():\n    # Автоматично синтезована модель №10 для layouts\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 10\n    print(f'Виконання моделі layouts #10 з параметром: {n}')\n    result = [i * 1 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_10()"
+}

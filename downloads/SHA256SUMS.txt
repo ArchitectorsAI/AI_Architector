@@ -1,0 +1,2 @@
+04a57ba9a9ee95e149c7ff703db950f6032b467a055e6e7f6882f96fcde9a8f9  AI_Architector_Windows.zip
+d64db35dd78e7c14877cd16fea24d6756c9afef7fcdf41dc51669f7247419130  AI_Architector.apk

@@ -1,0 +1,66 @@
+# Operating system / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python caches and test output
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Local build outputs
+AI_Architector/build/
+AI_Architector/dist/
+android_app/build/
+android_app/app/build/
+android_app/.gradle/
+
+# Local Android SDK and signing material
+AI_Architector/build_system/sdk/
+android_app/local.properties
+android_app/keystore/
+*.jks
+*.keystore
+
+# Large local model/runtime (never publish these)
+AI_Architector/ollama_engine/
+AI_Architector/downloads/
+**/*.gguf
+*.gguf
+
+# Mutable user data and generated projects
+AI_Architector/logs/
+AI_Architector/cache/*.json
+AI_Architector/cache/*.corrupt
+AI_Architector/database/*.db
+AI_Architector/database/*.db-shm
+AI_Architector/database/*.db-wal
+AI_Architector/*.db
+AI_Architector/*.db-shm
+AI_Architector/*.db-wal
+AI_Architector/session_history.json
+AI_Architector/workspace/
+AI_Architector/android_workspace/
+AI_Architector/storage/
+AI_Architector/ui/storage/
+AI_Architector/backups/
+AI_Architector/ui/backups/
+
+# Secrets
+.env
+.env.*
+*.env
+secrets.json
+credentials.json

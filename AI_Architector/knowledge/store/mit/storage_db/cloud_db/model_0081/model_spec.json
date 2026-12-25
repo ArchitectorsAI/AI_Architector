@@ -1,0 +1,16 @@
+{
+  "id": "cloud_db_model_81",
+  "domain": "mit/storage_db",
+  "tags": [
+    "cloud_db",
+    "api",
+    "backend",
+    "tag_81",
+    "storage_db"
+  ],
+  "spec": {
+    "component": "Comp_Cloud_db_81",
+    "action": "ApiAction_81",
+    "endpoint": "/api/v1/cloud_db/81"
+  }
+}

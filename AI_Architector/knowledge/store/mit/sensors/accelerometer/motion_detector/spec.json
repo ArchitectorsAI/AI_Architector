@@ -1,0 +1,10 @@
+{
+    "tags": [
+        "акселерометр",
+        "сенсор",
+        "рух"
+    ],
+    "spec": {
+        "component": "AccelerometerSensor"
+    }
+}

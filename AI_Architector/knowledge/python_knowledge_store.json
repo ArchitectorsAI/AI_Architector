@@ -1,0 +1,68 @@
+{
+    "binary_search": {
+        "tags": [
+            "бінарний",
+            "пошук",
+            "binary",
+            "search",
+            "відсортований",
+            "олімпіада"
+        ],
+        "code": "import sys\n\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\ndef main():\n    # Вхідні дані: масив та ціль\n    data = sys.stdin.read().strip().split()\n    if len(data) > 1:\n        arr = sorted([int(x) for x in data[:-1]])\n        target = int(data[-1])\n        print(f'Масив: {arr}')\n        print(f'Індекс елемента: {binary_search(arr, target)}')\n    else:\n        print('Приклад: бінарний пошук для [1, 3, 5, 7, 9], ціль 5 -> індекс:', binary_search([1, 3, 5, 7, 9], 5))\n\nif __name__ == '__main__':\n    main()"
+    },
+    "graph_bfs_dfs": {
+        "tags": [
+            "граф",
+            "bfs",
+            "dfs",
+            "обхід",
+            "вершини",
+            "зв'язність",
+            "орієнтований"
+        ],
+        "code": "import sys\nfrom collections import deque, defaultdict\n\nclass Graph:\n    def __init__(self):\n        self.graph = defaultdict(list)\n    \n    def add_edge(self, u, v):\n        self.graph[u].append(v)\n    \n    def bfs(self, start):\n        visited = set()\n        queue = deque([start])\n        visited.add(start)\n        order = []\n        \n        while queue:\n            vertex = queue.popleft()\n            order.append(vertex)\n            for neighbor in self.graph[vertex]:\n                if neighbor not in visited:\n                    visited.add(neighbor)\n                    queue.append(neighbor)\n        return order\n\ndef main():\n    g = Graph()\n    g.add_edge(1, 2)\n    g.add_edge(1, 3)\n    g.add_edge(2, 4)\n    g.add_edge(2, 5)\n    print('BFS обхід з вершини 1:', g.bfs(1))\n\nif __name__ == '__main__':\n    main()"
+    },
+    "knapsack_dp": {
+        "tags": [
+            "рюкзак",
+            "knapsack",
+            "динамічне",
+            "програмування",
+            "оптимізація"
+        ],
+        "code": "import sys\n\ndef knapsack(capacity, weights, values, n):\n    K = [[0 for x in range(capacity + 1)] for x in range(n + 1)]\n    for i in range(n + 1):\n        for w in range(capacity + 1):\n            if i == 0 or w == 0:\n                K[i][w] = 0\n            elif weights[i-1] <= w:\n                K[i][w] = max(values[i-1] + K[i-1][w-weights[i-1]],  K[i-1][w])\n            else:\n                K[i][w] = K[i-1][w]\n    return K[n][capacity]\n\ndef main():\n    val = [60, 100, 120]\n    wt = [10, 20, 30]\n    W = 50\n    n = len(val)\n    print('Максимальна вартість у рюкзаку:', knapsack(W, wt, val, n))\n\nif __name__ == '__main__':\n    main()"
+    },
+    "prime_sieve": {
+        "tags": [
+            "прості",
+            "числа",
+            "решето",
+            "ератосфен",
+            "prime",
+            "sieve",
+            "теорія"
+        ],
+        "code": "import sys\n\ndef sieve_of_eratosthenes(n):\n    primes = [True] * (n + 1)\n    p = 2\n    while (p * p <= n):\n        if (primes[p] == True):\n            for i in range(p * p, n + 1, p):\n                primes[i] = False\n        p += 1\n    return [i for i in range(2, n + 1) if primes[i]]\n\ndef main():\n    raw = sys.stdin.read().strip()\n    n = int(raw) if raw.isdigit() else 50\n    print(f'Прості числа до {n}:', sieve_of_eratosthenes(n))\n\nif __name__ == '__main__':\n    main()"
+    },
+    "statistical_analysis": {
+        "tags": [
+            "статистика",
+            "середнє",
+            "медіана",
+            "дисперсія",
+            "математика",
+            "аналіз"
+        ],
+        "code": "import sys\n\ndef analyze_data(numbers):\n    if not numbers:\n        return {}\n    n = len(numbers)\n    mean_val = sum(numbers) / n\n    sorted_nums = sorted(numbers)\n    median_val = sorted_nums[n // 2] if n % 2 != 0 else (sorted_nums[n//2 - 1] + sorted_nums[n//2]) / 2\n    variance = sum((x - mean_val) ** 2 for x in numbers) / n\n    return {\n        'count': n,\n        'mean': mean_val,\n        'median': median_val,\n        'variance': variance,\n        'min': sorted_nums[0],\n        'max': sorted_nums[-1]\n    }\n\ndef main():\n    raw = sys.stdin.read().strip()\n    try:\n        nums = [float(x) for x in raw.replace(',', ' ').split()]\n    except Exception:\n        nums = [12.5, 42.1, 7.8, 19.3, 33.0, 22.4]\n    stats = analyze_data(nums)\n    for k, v in stats.items():\n        print(f'{k}: {v}')\n\nif __name__ == '__main__':\n    main()"
+    },
+    "matrix_operations": {
+        "tags": [
+            "матриця",
+            "множення матриць",
+            "лінійна",
+            "алгебра",
+            "matrix"
+        ],
+        "code": "import sys\n\ndef multiply_matrices(A, B):\n    rows_A, cols_A = len(A), len(A[0])\n    rows_B, cols_B = len(B), len(B[0])\n    if cols_A != rows_B:\n        raise ValueError('Неможливо помножити матриці!')\n    result = [[0 for _ in range(cols_B)] for _ in range(rows_A)]\n    for i in range(rows_A):\n        for j in range(cols_B):\n            for k in range(cols_A):\n                result[i][j] += A[i][k] * B[k][j]\n    return result\n\ndef main():\n    A = [[1, 2], [3, 4]]\n    B = [[5, 6], [7, 8]]\n    print('Результат множення матриць:')\n    for row in multiply_matrices(A, B):\n        print(row)\n\nif __name__ == '__main__':\n    main()"
+    }
+}

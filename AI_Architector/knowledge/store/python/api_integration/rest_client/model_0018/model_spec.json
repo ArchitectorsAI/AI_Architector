@@ -1,0 +1,12 @@
+{
+  "id": "rest_client_model_18",
+  "domain": "python/api_integration",
+  "tags": [
+    "rest_client",
+    "api",
+    "backend",
+    "tag_18",
+    "api_integration"
+  ],
+  "code": "import sys\nimport json\n\ndef api_integration_module_18():\n    # Модуль інтеграції та бекенду №18 для rest_client\n    raw_input = sys.stdin.read().strip()\n    payload = {\"status\": \"success\", \"module\": \"rest_client\", \"id\": 18, \"data\": raw_input}\n\n    print(f\"=== [API / Backend Engine] Виконання завдання rest_client #18 ===\")\n    print(json.dumps(payload, ensure_ascii=False, indent=2))\n    return payload\n\nif __name__ == '__main__':\n    api_integration_module_18()\n"
+}

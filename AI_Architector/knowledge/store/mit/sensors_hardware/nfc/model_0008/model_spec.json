@@ -1,0 +1,18 @@
+{
+  "id": "nfc_model_8",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "nfc",
+    "tag_8",
+    "sensors_hardware",
+    "func_8"
+  ],
+  "spec": {
+    "component": "Comp_Nfc_8",
+    "action": "ExecuteAction_8",
+    "params": {
+      "index": 8,
+      "active": true
+    }
+  }
+}

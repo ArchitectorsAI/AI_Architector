@@ -1,0 +1,11 @@
+{
+  "id": "customtkinter_model_71",
+  "domain": "python/gui_architecture",
+  "tags": [
+    "customtkinter",
+    "tag_71",
+    "gui_architecture",
+    "func_71"
+  ],
+  "code": "import sys\n\ndef algorithm_71():\n    # Автоматично синтезована модель №71 для customtkinter\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 71\n    print(f'Виконання моделі customtkinter #71 з параметром: {n}')\n    result = [i * 2 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_71()"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "evaluation_model_22",
+  "domain": "python/machine_learning",
+  "tags": [
+    "evaluation",
+    "tag_22",
+    "machine_learning",
+    "func_22"
+  ],
+  "code": "import sys\n\ndef algorithm_22():\n    # Автоматично синтезована модель №22 для evaluation\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 22\n    print(f'Виконання моделі evaluation #22 з параметром: {n}')\n    result = [i * 3 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_22()"
+}

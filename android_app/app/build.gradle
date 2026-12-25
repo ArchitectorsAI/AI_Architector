@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aiarchitector.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.aiarchitector.app'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+// The desktop web application lives one directory above android_app. This task
+// refreshes the bundled copy before every Android build while retaining the
+// small fallback page if a source file is not available yet.
+def webSourceDirectory = rootProject.file('..')
+def bundledWebDirectory = file('src/main/assets/www')
+
+tasks.register('syncWebAssets', Copy) {
+    description = 'Copies the complete web application into bundled web assets.'
+    group = 'build'
+    from(webSourceDirectory) {
+        include 'index.html', 'style.css', 'script.js', 'favicon.svg', 'site.webmanifest'
+    }
+    into bundledWebDirectory
+    outputs.upToDateWhen { false }
+
+    doFirst {
+        ['index.html', 'style.css', 'script.js', 'favicon.svg', 'site.webmanifest'].each { name ->
+            def source = new File(webSourceDirectory, name)
+            if (!source.isFile()) {
+                logger.warn("Web source ${source} is not available yet; retaining the bundled fallback for ${name}.")
+            }
+        }
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn 'syncWebAssets'
+}

@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "сокет",
+        "мережа",
+        "http"
+    ],
+    "code": "import urllib.request\ndef get_page(url):\n    return urllib.request.urlopen(url).read()"
+}

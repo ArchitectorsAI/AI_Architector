@@ -1,0 +1,18 @@
+{
+  "id": "gps_model_38",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "gps",
+    "tag_38",
+    "sensors_hardware",
+    "func_38"
+  ],
+  "spec": {
+    "component": "Comp_Gps_38",
+    "action": "ExecuteAction_38",
+    "params": {
+      "index": 38,
+      "active": true
+    }
+  }
+}

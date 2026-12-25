@@ -1,0 +1,18 @@
+{
+  "id": "canvas_model_76",
+  "domain": "mit/ui_components",
+  "tags": [
+    "canvas",
+    "tag_76",
+    "ui_components",
+    "func_76"
+  ],
+  "spec": {
+    "component": "Comp_Canvas_76",
+    "action": "ExecuteAction_76",
+    "params": {
+      "index": 76,
+      "active": true
+    }
+  }
+}

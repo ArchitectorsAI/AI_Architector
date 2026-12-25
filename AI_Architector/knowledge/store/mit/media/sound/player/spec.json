@@ -1,0 +1,11 @@
+{
+    "tags": [
+        "звук",
+        "плеєр",
+        "аудіо"
+    ],
+    "spec": {
+        "component": "Player",
+        "method": "Start"
+    }
+}

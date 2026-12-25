@@ -1,0 +1,16 @@
+{
+  "id": "shared_preferences_model_49",
+  "domain": "mit/storage_db",
+  "tags": [
+    "shared_preferences",
+    "api",
+    "backend",
+    "tag_49",
+    "storage_db"
+  ],
+  "spec": {
+    "component": "Comp_Shared_preferences_49",
+    "action": "ApiAction_49",
+    "endpoint": "/api/v1/shared_preferences/49"
+  }
+}

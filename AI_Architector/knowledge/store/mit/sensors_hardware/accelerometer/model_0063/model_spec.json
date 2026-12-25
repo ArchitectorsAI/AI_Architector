@@ -1,0 +1,18 @@
+{
+  "id": "accelerometer_model_63",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "accelerometer",
+    "tag_63",
+    "sensors_hardware",
+    "func_63"
+  ],
+  "spec": {
+    "component": "Comp_Accelerometer_63",
+    "action": "ExecuteAction_63",
+    "params": {
+      "index": 63,
+      "active": true
+    }
+  }
+}

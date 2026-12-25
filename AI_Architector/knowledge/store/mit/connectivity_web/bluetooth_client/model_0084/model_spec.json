@@ -1,0 +1,16 @@
+{
+  "id": "bluetooth_client_model_84",
+  "domain": "mit/connectivity_web",
+  "tags": [
+    "bluetooth_client",
+    "api",
+    "backend",
+    "tag_84",
+    "connectivity_web"
+  ],
+  "spec": {
+    "component": "Comp_Bluetooth_client_84",
+    "action": "ApiAction_84",
+    "endpoint": "/api/v1/bluetooth_client/84"
+  }
+}

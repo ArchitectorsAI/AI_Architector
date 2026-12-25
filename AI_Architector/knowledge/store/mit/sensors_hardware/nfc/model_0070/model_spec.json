@@ -1,0 +1,18 @@
+{
+  "id": "nfc_model_70",
+  "domain": "mit/sensors_hardware",
+  "tags": [
+    "nfc",
+    "tag_70",
+    "sensors_hardware",
+    "func_70"
+  ],
+  "spec": {
+    "component": "Comp_Nfc_70",
+    "action": "ExecuteAction_70",
+    "params": {
+      "index": 70,
+      "active": true
+    }
+  }
+}

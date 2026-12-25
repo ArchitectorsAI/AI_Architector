@@ -1,0 +1,11 @@
+{
+  "id": "http_model_62",
+  "domain": "python/networking_protocols",
+  "tags": [
+    "http",
+    "tag_62",
+    "networking_protocols",
+    "func_62"
+  ],
+  "code": "import sys\n\ndef algorithm_62():\n    # Автоматично синтезована модель №62 для http\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 62\n    print(f'Виконання моделі http #62 з параметром: {n}')\n    result = [i * 3 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_62()"
+}

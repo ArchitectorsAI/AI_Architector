@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "дерево",
+        "tree",
+        "bst"
+    ],
+    "code": "class Node:\n    def __init__(self, v):\n        self.v, self.l, self.r = v, None, None"
+}

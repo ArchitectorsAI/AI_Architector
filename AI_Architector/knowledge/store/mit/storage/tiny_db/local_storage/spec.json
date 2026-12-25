@@ -1,0 +1,11 @@
+{
+    "tags": [
+        "база",
+        "tinydb",
+        "збереження"
+    ],
+    "spec": {
+        "component": "TinyDB",
+        "method": "StoreValue"
+    }
+}

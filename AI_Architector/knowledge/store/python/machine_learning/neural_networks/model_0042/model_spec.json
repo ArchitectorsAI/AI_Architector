@@ -1,0 +1,11 @@
+{
+  "id": "neural_networks_model_42",
+  "domain": "python/machine_learning",
+  "tags": [
+    "neural_networks",
+    "tag_42",
+    "machine_learning",
+    "func_42"
+  ],
+  "code": "import sys\n\ndef algorithm_42():\n    # Автоматично синтезована модель №42 для neural_networks\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 42\n    print(f'Виконання моделі neural_networks #42 з параметром: {n}')\n    result = [i * 3 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_42()"
+}

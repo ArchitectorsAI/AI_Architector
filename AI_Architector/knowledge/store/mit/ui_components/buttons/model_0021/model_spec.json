@@ -1,0 +1,18 @@
+{
+  "id": "buttons_model_21",
+  "domain": "mit/ui_components",
+  "tags": [
+    "buttons",
+    "tag_21",
+    "ui_components",
+    "func_21"
+  ],
+  "spec": {
+    "component": "Comp_Buttons_21",
+    "action": "ExecuteAction_21",
+    "params": {
+      "index": 21,
+      "active": true
+    }
+  }
+}

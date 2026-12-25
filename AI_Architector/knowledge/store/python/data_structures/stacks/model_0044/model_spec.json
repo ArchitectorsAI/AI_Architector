@@ -1,0 +1,11 @@
+{
+  "id": "stacks_model_44",
+  "domain": "python/data_structures",
+  "tags": [
+    "stacks",
+    "tag_44",
+    "data_structures",
+    "func_44"
+  ],
+  "code": "import sys\n\ndef algorithm_44():\n    # Автоматично синтезована модель №44 для stacks\n    data = sys.stdin.read().strip()\n    n = int(data) if data.isdigit() else 44\n    print(f'Виконання моделі stacks #44 з параметром: {n}')\n    result = [i * 5 for i in range(1, n + 1)]\n    print('Результат:', result)\n    return result\n\nif __name__ == '__main__':\n    algorithm_44()"
+}

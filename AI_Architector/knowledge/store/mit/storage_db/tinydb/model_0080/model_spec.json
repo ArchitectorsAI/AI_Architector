@@ -1,0 +1,16 @@
+{
+  "id": "tinydb_model_80",
+  "domain": "mit/storage_db",
+  "tags": [
+    "tinydb",
+    "api",
+    "backend",
+    "tag_80",
+    "storage_db"
+  ],
+  "spec": {
+    "component": "Comp_Tinydb_80",
+    "action": "ApiAction_80",
+    "endpoint": "/api/v1/tinydb/80"
+  }
+}

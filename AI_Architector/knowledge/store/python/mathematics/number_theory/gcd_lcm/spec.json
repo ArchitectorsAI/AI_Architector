@@ -1,0 +1,8 @@
+{
+    "tags": [
+        "нсд",
+        "нск",
+        "евклід"
+    ],
+    "code": "import math\ndef get_math(a, b):\n    return math.gcd(a, b), math.lcm(a, b)"
+}
